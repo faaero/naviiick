@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Na Vick Closet | Moda Feminina</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garomond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="Stylesheet" href="css\estilo.css">
+</head>
+<body>
+  <div class="aviso" id="aviso" role="region" aria-label="Promoções e avisos">
+    <div class="aviso-janela"><div class="aviso-trilho" id="aviso-trilho"></div></div>
+    <button class="aviso-pausa" id="aviso-pausa" type="button" aria-label="Pausar avisos" aria-pressed="false"></button>
+  </div>
+
+  <header class="hero">
+    <div class="acoes">
+      <div class="acoes-esquerda">
+        <button class="icone-botao" id="abrir-menu" type="button" aria-label="Abrir menu" aria-expandend="false" aria-controls="menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <button class="icone-botao" id="abrir-busca" type="button aria-label="Buscar peças" aria-expanded="false aria-controls="busca">
+          <svg viewBox="0 0 24 24" aria-hidden="true><circle cx="11 cy="11" r="7"/><path d="M20 20L-4.2-4.2"/></svg>
+        </button>
+       </div>
+      <div class="acoes-direita">
+        <button class="icone-botao" id="abrir-sacola" type="button" aria-label="Abrir sacola" aria-controls="sacola">
+          <svg class="linha" viewBox="0 0 24 24" aria-hidden="true><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="contador" id="contador-sacola" hidden>0</span>
+        </button>
+        <button class="botao-tema" id="botao-tema" type="button"></button>
+      </div>
+     </div>
+    <img id="logo-claro" class="logo-para-claro" alt="Na Vick Closet - Moda Feminina">
+    <img id="logo-escuro" class="logo-para-escuro" alt="Na Vick Closet - Moda Feminina">
+    <img src="logo/logo.png" alt="Na Vick Closet - Moda Feminina">
+    <p><strong>Peças escolhidas com carinho para o seu dia a dia. Escolha uma categoria e chame a gente no WhatsApp.</strong></p>
+  </header>
+
+  <section class="carrossel" id="carrossel" aria-label="Fotos das modelos">
+    <div class="slides" id="slides"></div>
+    <button class="seta anterior" id="anterior" type="button" aria-label="Foto anterior">⇦</button>
+    <button class="seta proxima" id="proxima" type="button" aria-label="Próxima foto">⇨</button>
+    <div class="pontos" id="pontos"></div>
+  </section>
+
+  <nav id="barra">
+    <div class="busca" id="busca" hidden>
+      <input type="search" id="campo-busca" placeholder="Buscar peça (ex.: vestido azul)" aria-label="Buscar peças" autocomplete="off">
+      <button type="button" class="buscar-fechar" id="fechar-busca">Fechar</button>
+    </div>
+    <div class="tabs" id="abas"></div>
+  </nav>
+
+  <main id="catalogo">
+     <div class="head">
+      <h2 id="titulo"></h2>
+      <span id="contagem"></span>
+    </div>
+    <div class="grid" id="grade"></div>
+    <p class="note">Gostou de alguma peça? Toque em "tenho interesse" e a vendedora responde com tamanhos, cores e formas de pagamento.</p>
+  </main>
+
+  <footer>
+    <b>Na Vick Closet</b>Moda femina
+    <div class="contatos" id="contatos"></div>
+  </footer>
+  
+  <a class="float" id="Whatsapp-geral" target="_blank" rel="noopener">Falar com a vendedora</a>
+  
+  <button class="voltar-topo" id="voltar-topo" type="button" aria-label="Voltar ao início">⇧ Início</button>
+
+  <button class="sacola-flutuante" id="sacola-flutuante" type="button" aria-controls="sacola" hidden>
+    <svg class="linha" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+    <span class="sacola-flutuante-texto">Sacola</span>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="menu-fundo" id="sacola-fundo"></div>
+  <aside class="sacola" id="sacola" aria-label=Sacola de compras">
+    <div class="menu-topo">
+      <h2>Sacola</h2>
+      <button class="icone-botao" id="fechar-sacola" type="button" aria-label="Fechar sacola">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l14 14M19 5L5 19"/></svg>
+      </button>
+  </div>
+  <div class="sacola-corpo" id="sacola-itens"></div>
+  <div class="sacola-radape">
+    <div class="sacola-total"><span>Total </span><strong id="sacola-total">R$ 0,00</strong></div>
+    <a class="finalizar" id="finalizar" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>
+    <button class="esvaziar" id="esvaziar" type="button">Esvaziar sacola</button>
+  </div>
+  </aside>
+
+  <div class="menu-fundo" id="menu-fundo"></div>
+  <aside class="menu" id="menu aria-label="Menu principal">
+  <div class="menu-topo">
+    <h2>Menu</h2>
+    <button class="icone-botao" id="fechar-menu" type="button" aria-label="Fechar menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5l5 19"/></svg>
+    </button>
+  </div>
+  <ul class="menu-lista" id="menu-lista></ul>
+  <a class="menu-whats" id="menu-whats" target="_blank" rel="noopener"></a>
+  </aside>
+
+  <section id="contato" class="secao">
+            <h2>Contato</h2>
+            <p>📞 <a href="tel:+5511999999999"> (34) 9 9244-2952</a></p>
+            <p>📨 <a href="mailto:contato@cafebyte.com.br">contato@cafebyte.com.br</a></p>
+            <p>🌐📱🧑‍💻 <a href="https://www.instagram.com/" target="_blank">Siga a gente no Instagram</a></p>
+
+     <footer><b>Na Vick Closet</b> Moda Feminina</footer>
+
+     <footer class="rodape">
+     <p>&copy; <span id="ano">2026</span> Na Vick Closet - Rafael </p>
+     <a href="#voltar-topo">Voltar ao topo &uarr;</a>
+    </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
